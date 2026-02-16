@@ -1,0 +1,24 @@
+Listar topic: docker exec -it kafka kafka-topics --list --bootstrap-server localhost:9092
+
+Criar topic: docker exec -it kafka kafka-topics --create --topic pagamentosConfirmados --partitions 2 --replication-factor 1 --bootstrap-server localhost:9092
+
+Deletar topic docker exec -it kafka kafka-topics --delete --topic pagamentosConfirmados--partitions --bootstrap-server localhost:9092
+
+Descrição do topic: docker exec -it kafka kafka-topics --describe --topic pagamentosConfirmados --bootstrap-server localhost:9092
+
+Produzir uma mensagem: docker exec -it kafka kafka-console-producer --topic pagamentosConfirmados --bootstrap-server localhost:9092
+
+docker exec -it kafka kafka-console-producer --topic pagamentosConfirmados --bootstrap-server localhost:9092 --property "parse.key=true" --property "key.separator=;"
+1;{"pagamentoId":1,"pedidoId":1}
+4;{"pagamentoId":4,"pedidoId":4}
+5;{"pagamentoId":5,"pedidoId":5}
+6;{"pagamentoId":6,"pedidoId":6}
+7;{"pagamentoId":7,"pedidoId":7}
+
+Consulmir topic: docker exec -it kafka kafka-console-consumer --topic pagamentosConfirmados --bootstrap-server localhost:9092
+docker exec -it kafka kafka-console-consumer --topic pagamentosConfirmados --bootstrap-server localhost:9092 --from-beginning
+docker exec -it kafka kafka-console-consumer --topic pagamentosConfirmados --bootstrap-server localhost:9092 --from-beginning --group teste
+
+Descrever todos os grupos: docker exec -it kafka kafka-consumer-groups --bootstrap-server localhost:9092 --describe --all-groups
+docker exec -it kafka kafka-consumer-groups --bootstrap-server localhost:9092 --list
+
